@@ -1,0 +1,177 @@
+﻿{
+    "info":  {
+                 "_postman_id":  "5b72fa2e-d5ad-4ba9-98b4-d7dff369d2b7",
+                 "name":  "Lab 4 - API Testing",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+                 "_exporter_id":  "60980282",
+                 "_collection_link":  "https://go.postman.co/collection/60980282-5b72fa2e-d5ad-4ba9-98b4-d7dff369d2b7?source=collection_link"
+             },
+    "item":  [
+                 {
+                     "name":  "01 GET with Params",
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "const json = pm.response.json();",
+                                                                   "",
+                                                                   "pm.test(\"Status code is 200\", function () {",
+                                                                   "    pm.response.to.have.status(200);",
+                                                                   "});",
+                                                                   "",
+                                                                   "pm.test(\"Content-Type contains application/json\", function () {",
+                                                                   "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                                                                   "});",
+                                                                   "",
+                                                                   "pm.test(\"Name is Olha\", function () {",
+                                                                   "    pm.expect(json.args.name).to.eql(\"Olha\");",
+                                                                   "});",
+                                                                   "",
+                                                                   "pm.test(\"Role is student\", function () {",
+                                                                   "    pm.expect(json.args.role).to.eql(\"student\");",
+                                                                   "});"
+                                                               ]
+                                                  }
+                                   }
+                               ],
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/get?name=Olha\u0026role=student",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "get"
+                                                          ],
+                                                 "query":  [
+                                                               {
+                                                                   "key":  "name",
+                                                                   "value":  "Olha"
+                                                               },
+                                                               {
+                                                                   "key":  "role",
+                                                                   "value":  "student"
+                                                               }
+                                                           ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "name":  "02 POST JSON",
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "const json = pm.response.json();",
+                                                                   "",
+                                                                   "pm.test(\"Status code is 200\", function () {",
+                                                                   "    pm.response.to.have.status(200);",
+                                                                   "});",
+                                                                   "",
+                                                                   "pm.test(\"Response has data\", function () {",
+                                                                   "    pm.expect(json).to.have.property(\"data\");",
+                                                                   "});",
+                                                                   "",
+                                                                   "pm.test(\"Product is Backpack\", function () {",
+                                                                   "    pm.expect(json.data.product).to.eql(\"Backpack\");",
+                                                                   "});",
+                                                                   "",
+                                                                   "pm.test(\"Quantity is 2\", function () {",
+                                                                   "    pm.expect(json.data.quantity).to.eql(2);",
+                                                                   "});",
+                                                                   "",
+                                                                   "pm.test(\"Quantity is a number\", function () {",
+                                                                   "    pm.expect(json.data.quantity).to.be.a(\"number\");",
+                                                                   "});"
+                                                               ]
+                                                  }
+                                   }
+                               ],
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\r\n    \"product\": \"Backpack\",\r\n    \"quantity\": 2\r\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/post",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "post"
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ]
+                 },
+                 {
+                     "name":  "03 Negative - 404",
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "const json = pm.response.json();",
+                                                                   "",
+                                                                   "pm.test(\"Status code is 404\", function () {",
+                                                                   "    pm.response.to.have.status(404);",
+                                                                   "});",
+                                                                   "",
+                                                                   "pm.test(\"Response status is 404\", function () {",
+                                                                   "    pm.expect(json.status).to.eql(404);",
+                                                                   "});"
+                                                               ]
+                                                  }
+                                   }
+                               ],
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/status/404",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "status",
+                                                              "404"
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+
+                                  ]
+                 }
+             ],
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "https://postman-echo.com"
+                     }
+                 ]
+}
